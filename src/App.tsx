@@ -1,0 +1,106 @@
+import { useEffect, useState } from 'react';
+import { TopNav } from './components/TopNav';
+import { HeroSection } from './components/HeroSection';
+import { CapabilitiesSection } from './components/CapabilitiesSection';
+import { WorkSection } from './components/WorkSection';
+import { ExperienceSection } from './components/ExperienceSection';
+import { RoleFitBand } from './components/RoleFitBand';
+import { ContactSection } from './components/ContactSection';
+import { ProjectModal } from './components/ProjectModal';
+import { PROFILE, type ProjectItem } from './data/portfolioData';
+
+const SECTION_IDS = ['home', 'capabilities', 'work', 'impact', 'contact'];
+
+export default function App() {
+  const [activeSection, setActiveSection] = useState('home');
+  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+
+  useEffect(() => {
+    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
+      (el): el is HTMLElement => Boolean(el)
+    );
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: '-20% 0px -55% 0px',
+        threshold: [0.1, 0.35, 0.6],
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div className="min-h-screen bg-[#112F27] p-0 sm:p-3 lg:p-5">
+      {/* Main Framed Editorial Sheet inspired by the reference matte frame */}
+      <div className="max-w-[1440px] mx-auto bg-[#FAF7F2] sm:rounded-[26px] overflow-x-clip shadow-[0_24px_80px_rgba(0,0,0,0.28)]">
+        <TopNav activeSection={activeSection} />
+
+        <main>
+          <HeroSection />
+          <CapabilitiesSection />
+          <WorkSection onSelectProject={setSelectedProject} />
+          <ExperienceSection />
+          <RoleFitBand onSelectProject={setSelectedProject} />
+          <ContactSection />
+        </main>
+
+        {/* Quiet Editorial Footer */}
+        <footer className="border-t border-[#E6E0D6] bg-[#FAF7F2]">
+          <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5D6963]">
+            <p className="font-medium text-[#36403B]">
+              &copy; 2026 {PROFILE.name} · {PROFILE.location}
+            </p>
+            <div className="flex flex-wrap items-center gap-6">
+              <a
+                href="#work"
+                className="hover:text-[#141A17] transition-colors whitespace-nowrap"
+              >
+                Selected Work
+              </a>
+              <a
+                href={PROFILE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#141A17] transition-colors whitespace-nowrap"
+              >
+                GitHub
+              </a>
+              <a
+                href={PROFILE.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#141A17] transition-colors whitespace-nowrap"
+              >
+                LinkedIn
+              </a>
+              <a
+                href={PROFILE.pdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#141A17] transition-colors whitespace-nowrap"
+              >
+                Portfolio PDF
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+
+      <ProjectModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
+      />
+    </div>
+  );
+}

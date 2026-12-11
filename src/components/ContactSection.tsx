@@ -1,0 +1,373 @@
+import { useState, type FormEvent } from 'react';
+import {
+  ArrowUpRight,
+  Check,
+  Copy,
+  FileDown,
+  Github,
+  Linkedin,
+  Mail,
+  MapPin,
+  Phone,
+  Send,
+} from 'lucide-react';
+import { PROFILE } from '../data/portfolioData';
+
+const ENGAGEMENT_TYPES = [
+  'Full-Time / Remote Role',
+  'AI System or Agent Build',
+  'Full-Stack Web / SaaS Product',
+  'Workflow & CRM Automation',
+  'Technical Advisory',
+];
+
+export function ContactSection() {
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [engagement, setEngagement] = useState(ENGAGEMENT_TYPES[0]);
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+  const [copiedBrief, setCopiedBrief] = useState(false);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(PROFILE.email);
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 2200);
+    } catch {
+      setCopiedEmail(false);
+    }
+  };
+
+  const buildMailtoHref = () => {
+    const subject = `[Portfolio Inquiry] ${engagement} — ${name || 'New Contact'}`;
+    const body = [
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Engagement Type: ${engagement}`,
+      '',
+      'Brief:',
+      message,
+    ].join('\n');
+    return `mailto:${PROFILE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !email.trim() || !message.trim()) {
+      setError('Please enter your name, email address, and a brief description of your project or role.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+    setError('');
+    setSubmitted(true);
+  };
+
+  const handleCopyBrief = async () => {
+    const text = `To: ${PROFILE.email}\nEngagement: ${engagement}\nFrom: ${name} (${email})\n\n${message}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedBrief(true);
+      window.setTimeout(() => setCopiedBrief(false), 2200);
+    } catch {
+      setCopiedBrief(false);
+    }
+  };
+
+  return (
+    <section
+      id="contact"
+      className="border-t border-[#E6E0D6] bg-[#FAF7F2] py-16 sm:py-20 lg:py-24 scroll-mt-20"
+    >
+      <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+          {/* Left Column: Direct Contact Details & PDF Download */}
+          <div className="lg:col-span-5">
+            <p className="text-[13px] font-semibold tracking-[0.04em] text-[#183E34] mb-3">
+              Start a Conversation
+            </p>
+            <h2
+              className="font-display font-extrabold text-[#141A17] tracking-[-0.025em] leading-[1.12] mb-4"
+              style={{ fontSize: 'clamp(1.75rem, 2.8vw, 2.5rem)', textWrap: 'balance' }}
+            >
+              Let&apos;s build useful software.
+            </h2>
+            <p className="text-[15.5px] leading-[1.68] text-[#36403B] mb-8">
+              Available for remote and international roles across AI engineering, full-stack software development, backend systems, workflow automation, and technical solutions consulting.
+            </p>
+
+            {/* Contact Info Rows */}
+            <div className="space-y-4 border-t border-b border-[#E6E0D6] py-6 mb-7">
+              <div className="flex items-center justify-between gap-3">
+                <a
+                  href={`mailto:${PROFILE.email}`}
+                  className="inline-flex items-center gap-3 text-[14.5px] font-semibold text-[#141A17] hover:text-[#EE4D2B] transition-colors min-w-0"
+                >
+                  <span className="w-10 h-10 rounded-full bg-[#E4F0EA] text-[#183E34] flex items-center justify-center shrink-0">
+                    <Mail className="w-4 h-4" />
+                  </span>
+                  <span className="truncate">{PROFILE.email}</span>
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#183E34] bg-white border border-[#E6E0D6] hover:border-[#EE4D2B] hover:text-[#EE4D2B] rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#EE4D2B]"
+                >
+                  {copiedEmail ? (
+                    <>
+                      <Check className="w-3.5 h-3.5 text-[#183E34]" />
+                      <span>Copied</span>
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="w-3.5 h-3.5" />
+                      <span>Copy</span>
+                    </>
+                  )}
+                </button>
+              </div>
+
+              <a
+                href={`tel:${PROFILE.phone.replace(/\s+/g, '')}`}
+                className="flex items-center gap-3 text-[14.5px] font-medium text-[#36403B] hover:text-[#141A17] transition-colors"
+              >
+                <span className="w-10 h-10 rounded-full bg-[#E4F0EA] text-[#183E34] flex items-center justify-center shrink-0">
+                  <Phone className="w-4 h-4" />
+                </span>
+                <span className="tabular-nums">{PROFILE.phone}</span>
+              </a>
+
+              <div className="flex items-center gap-3 text-[14.5px] font-medium text-[#36403B]">
+                <span className="w-10 h-10 rounded-full bg-[#E4F0EA] text-[#183E34] flex items-center justify-center shrink-0">
+                  <MapPin className="w-4 h-4" />
+                </span>
+                <span>{PROFILE.location}</span>
+              </div>
+            </div>
+
+            {/* External Profiles & Full PDF Download */}
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={PROFILE.pdfUrl}
+                download="Sulisumen_Peter_Professional_Portfolio_2026.pdf"
+                className="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold tracking-[0.05em] uppercase text-[#FAF7F2] bg-[#112F27] hover:bg-[#183E34] rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EE4D2B]"
+              >
+                <FileDown className="w-4 h-4" />
+                <span>Download 2026 Portfolio PDF</span>
+              </a>
+
+              <a
+                href={PROFILE.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-3 text-xs font-semibold text-[#141A17] bg-white border border-[#E6E0D6] hover:border-[#EE4D2B] hover:text-[#EE4D2B] rounded-md transition-colors whitespace-nowrap shrink-0"
+              >
+                <Linkedin className="w-3.5 h-3.5" />
+                <span>LinkedIn</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+
+              <a
+                href={PROFILE.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-3 text-xs font-semibold text-[#141A17] bg-white border border-[#E6E0D6] hover:border-[#EE4D2B] hover:text-[#EE4D2B] rounded-md transition-colors whitespace-nowrap shrink-0"
+              >
+                <Github className="w-3.5 h-3.5" />
+                <span>GitHub</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+
+          {/* Right Column: Interactive Project / Role Inquiry Form */}
+          <div className="lg:col-span-7">
+            <div className="bg-white border border-[#E6E0D6] rounded-2xl p-6 sm:p-8 lg:p-9">
+              {!submitted ? (
+                <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                  <div>
+                    <h3 className="font-display text-xl font-bold text-[#141A17] mb-1">
+                      Send a Project or Role Brief
+                    </h3>
+                    <p className="text-[13.5px] text-[#5D6963]">
+                      Outline your role, system requirements, or timeline to prepare a structured inquiry.
+                    </p>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        htmlFor="contact-name"
+                        className="block text-xs font-semibold text-[#141A17] mb-1.5"
+                      >
+                        Your Name
+                      </label>
+                      <input
+                        id="contact-name"
+                        type="text"
+                        required
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="Jane Doe"
+                        className="w-full h-11 px-3.5 rounded-lg bg-[#FAF7F2] border border-[#E6E0D6] text-[14.5px] text-[#141A17] placeholder:text-[#8E9691] focus:outline-none focus:border-[#112F27]"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="contact-email"
+                        className="block text-xs font-semibold text-[#141A17] mb-1.5"
+                      >
+                        Work Email
+                      </label>
+                      <input
+                        id="contact-email"
+                        type="email"
+                        required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="jane@company.com"
+                        className="w-full h-11 px-3.5 rounded-lg bg-[#FAF7F2] border border-[#E6E0D6] text-[14.5px] text-[#141A17] placeholder:text-[#8E9691] focus:outline-none focus:border-[#112F27]"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <span className="block text-xs font-semibold text-[#141A17] mb-2">
+                      Engagement Focus
+                    </span>
+                    <div className="flex flex-wrap gap-2">
+                      {ENGAGEMENT_TYPES.map((type) => {
+                        const selected = engagement === type;
+                        return (
+                          <button
+                            key={type}
+                            type="button"
+                            onClick={() => setEngagement(type)}
+                            className={`px-3.5 py-2 text-xs font-semibold rounded-md border transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#EE4D2B] ${
+                              selected
+                                ? 'bg-[#112F27] text-[#FAF7F2] border-[#112F27]'
+                                : 'bg-[#FAF7F2] text-[#36403B] border-[#E6E0D6] hover:border-[#112F27]/40'
+                            }`}
+                          >
+                            {type}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-message"
+                      className="block text-xs font-semibold text-[#141A17] mb-1.5"
+                    >
+                      Project Scope or Role Details
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      rows={4}
+                      required
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      placeholder="Share the problem you are solving, tech stack, or role details..."
+                      className="w-full p-3.5 rounded-lg bg-[#FAF7F2] border border-[#E6E0D6] text-[14.5px] text-[#141A17] placeholder:text-[#8E9691] focus:outline-none focus:border-[#112F27] resize-y"
+                    />
+                  </div>
+
+                  {error && (
+                    <p role="alert" className="text-xs font-semibold text-[#D83E1E]">
+                      {error}
+                    </p>
+                  )}
+
+                  <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+                    <button
+                      type="submit"
+                      className="inline-flex items-center gap-2 px-6 py-3.5 text-xs font-semibold tracking-[0.06em] uppercase text-white bg-[#EE4D2B] hover:bg-[#D83E1E] rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112F27]"
+                    >
+                      <Send className="w-3.5 h-3.5" />
+                      <span>Prepare Inquiry</span>
+                    </button>
+                    <span className="text-xs text-[#5D6963]">
+                      Direct response via {PROFILE.email}
+                    </span>
+                  </div>
+                </form>
+              ) : (
+                <div className="space-y-5">
+                  <div className="flex items-center gap-3">
+                    <span className="w-10 h-10 rounded-full bg-[#E4F0EA] text-[#183E34] flex items-center justify-center shrink-0">
+                      <Check className="w-5 h-5" />
+                    </span>
+                    <div>
+                      <h3 className="font-display text-lg font-bold text-[#141A17]">
+                        Inquiry Ready to Send
+                      </h3>
+                      <p className="text-xs text-[#5D6963]">
+                        Launch your mail client with your formatted brief or copy it directly.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="rounded-xl bg-[#FAF7F2] border border-[#E6E0D6] p-4 text-[13.5px] text-[#36403B] space-y-1.5">
+                    <p>
+                      <strong className="text-[#141A17]">Focus:</strong> {engagement}
+                    </p>
+                    <p>
+                      <strong className="text-[#141A17]">From:</strong> {name} ({email})
+                    </p>
+                    <p className="pt-2 border-t border-[#E6E0D6] whitespace-pre-wrap">
+                      {message}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    <a
+                      href={buildMailtoHref()}
+                      className="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold tracking-[0.05em] uppercase text-white bg-[#EE4D2B] hover:bg-[#D83E1E] rounded-md transition-colors whitespace-nowrap shrink-0"
+                    >
+                      <Mail className="w-4 h-4" />
+                      <span>Open in Email App</span>
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={handleCopyBrief}
+                      className="inline-flex items-center gap-2 px-4 py-3 text-xs font-semibold text-[#112F27] bg-[#FAF7F2] border border-[#E6E0D6] hover:border-[#112F27] rounded-md transition-colors whitespace-nowrap shrink-0"
+                    >
+                      {copiedBrief ? (
+                        <>
+                          <Check className="w-3.5 h-3.5" />
+                          <span>Brief Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5" />
+                          <span>Copy Brief</span>
+                        </>
+                      )}
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setSubmitted(false)}
+                      className="px-3 py-3 text-xs font-semibold text-[#5D6963] hover:text-[#141A17] transition-colors whitespace-nowrap shrink-0"
+                    >
+                      Edit Message
+                    </button>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
