@@ -42,7 +42,7 @@ export function ContactSection() {
   };
 
   const buildEmailPayload = () => {
-    const subject = `[Portfolio Inquiry] ${engagement} — ${name.trim() || 'New Contact'}`;
+    const subject = `[Portfolio Inquiry] ${engagement} - ${name.trim() || 'New Contact'}`;
     const body = [
       `Name: ${name.trim()}`,
       `Email: ${email.trim()}`,

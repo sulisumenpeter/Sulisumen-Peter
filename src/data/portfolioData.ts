@@ -73,7 +73,7 @@ export const PROFILE = {
   brandWordmark: 'SULISUMEN PETER',
   headlineKicker: 'AI Intelligent Systems & Full-Stack Engineering',
   headline: 'Intelligent systems engineered to work reliably.',
-  lead: 'I design and build software products, AI-powered applications, and automated business systems—owning the full path from architecture and APIs to deployment and handover.',
+  lead: 'I design and build software products, AI-powered applications, and automated business systems, owning the full path from architecture and APIs to deployment and handover.',
   location: 'Lagos, Nigeria',
   availability: 'Available for remote & international roles',
   email: 'sulisumennyibangs@gmail.com',
@@ -347,7 +347,7 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       'An advertising intelligence platform converting raw campaign and lead telemetry into transparent executive reports that distinguish model estimates from verified revenue outcomes.',
     architectureHighlights: [
-      'Decision-grade reporting that prevents false conclusions—e.g., separating missing revenue fields from poor lead fit.',
+      'Decision-grade reporting that prevents false conclusions, such as separating missing revenue fields from poor lead fit.',
       'Distinguishes ad-fatigue warnings from verified campaign underperformance.',
       'Executive-ready KPI framing focused on clarity over vanity dashboards.',
     ],
@@ -448,7 +448,7 @@ export const ROLE_FITS: RoleFitItem[] = [
     id: 'solutions',
     title: 'Solutions Engineer / Technical Consultant',
     summary:
-      'Bridge technical architecture and executive stakeholders—turning messy operational bottlenecks into scoped blueprints, working software, and trained teams.',
+      'Bridge technical architecture and executive stakeholders by turning messy operational bottlenecks into scoped blueprints, working software, and trained teams.',
     relatedProjectIds: ['adintelix', 'ledgersync', 'apexrise-consulting'],
     coreStack: ['System Architecture', 'Client Discovery', 'Technical Handover', 'Training'],
   },

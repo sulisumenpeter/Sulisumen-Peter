@@ -1,6 +1,6 @@
-# Sulisumen Peter — Portfolio Website
+# Sulisumen Peter | Portfolio Website
 
-Personal engineering portfolio for **Sulisumen Peter** — AI Intelligent Systems & Automation Engineer, Full-Stack Software Developer, and Cybersecurity Practitioner based in Lagos, Nigeria.
+Personal engineering portfolio for **Sulisumen Peter**, AI Intelligent Systems & Automation Engineer, Full-Stack Software Developer, and Cybersecurity Practitioner based in Lagos, Nigeria.
 
 ## Overview
 

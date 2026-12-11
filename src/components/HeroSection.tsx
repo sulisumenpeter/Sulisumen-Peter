@@ -86,7 +86,7 @@ export function HeroSection() {
               {!portraitFailed ? (
                 <img
                   src={PROFILE.headshotUrl}
-                  alt="Sulisumen Peter — AI Intelligent Systems & Full-Stack Engineer"
+                  alt="Sulisumen Peter - AI Intelligent Systems & Full-Stack Engineer"
                   referrerPolicy="no-referrer"
                   onError={() => setPortraitFailed(true)}
                   className="w-full h-full object-cover object-top scale-[1.03] transition-transform duration-500"
