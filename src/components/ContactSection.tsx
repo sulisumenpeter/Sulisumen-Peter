@@ -41,17 +41,37 @@ export function ContactSection() {
     }
   };
 
-  const buildMailtoHref = () => {
-    const subject = `[Portfolio Inquiry] ${engagement} — ${name || 'New Contact'}`;
+  const buildEmailPayload = () => {
+    const subject = `[Portfolio Inquiry] ${engagement} — ${name.trim() || 'New Contact'}`;
     const body = [
-      `Name: ${name}`,
-      `Email: ${email}`,
+      `Name: ${name.trim()}`,
+      `Email: ${email.trim()}`,
       `Engagement Type: ${engagement}`,
       '',
       'Brief:',
-      message,
+      message.trim(),
     ].join('\n');
+    return { subject, body };
+  };
+
+  const buildMailtoHref = () => {
+    const { subject, body } = buildEmailPayload();
     return `mailto:${PROFILE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  const buildGmailHref = () => {
+    const { subject, body } = buildEmailPayload();
+    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PROFILE.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  const buildOutlookHref = () => {
+    const { subject, body } = buildEmailPayload();
+    return `https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(PROFILE.email)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  const buildYahooHref = () => {
+    const { subject, body } = buildEmailPayload();
+    return `https://compose.mail.yahoo.com/?to=${encodeURIComponent(PROFILE.email)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   const handleSubmit = (e: FormEvent) => {
@@ -310,12 +330,15 @@ export function ContactSection() {
                         Inquiry Ready to Send
                       </h3>
                       <p className="text-xs text-[#5D6963]">
-                        Launch your mail client with your formatted brief or copy it directly.
+                        Choose Gmail or your preferred email client to send your pre-filled brief.
                       </p>
                     </div>
                   </div>
 
                   <div className="rounded-xl bg-[#FAF7F2] border border-[#E6E0D6] p-4 text-[13.5px] text-[#36403B] space-y-1.5">
+                    <p>
+                      <strong className="text-[#141A17]">To:</strong> {PROFILE.email}
+                    </p>
                     <p>
                       <strong className="text-[#141A17]">Focus:</strong> {engagement}
                     </p>
@@ -327,40 +350,75 @@ export function ContactSection() {
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-3">
-                    <a
-                      href={buildMailtoHref()}
-                      className="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold tracking-[0.05em] uppercase text-white bg-[#EE4D2B] hover:bg-[#D83E1E] rounded-md transition-colors whitespace-nowrap shrink-0"
-                    >
-                      <Mail className="w-4 h-4" />
-                      <span>Open in Email App</span>
-                    </a>
+                  <div className="space-y-3">
+                    <div className="flex flex-wrap items-center gap-3">
+                      <a
+                        href={buildGmailHref()}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold tracking-[0.05em] uppercase text-white bg-[#EE4D2B] hover:bg-[#D83E1E] rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112F27]"
+                      >
+                        <Mail className="w-4 h-4" />
+                        <span>Open in Gmail</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
 
-                    <button
-                      type="button"
-                      onClick={handleCopyBrief}
-                      className="inline-flex items-center gap-2 px-4 py-3 text-xs font-semibold text-[#112F27] bg-[#FAF7F2] border border-[#E6E0D6] hover:border-[#112F27] rounded-md transition-colors whitespace-nowrap shrink-0"
-                    >
-                      {copiedBrief ? (
-                        <>
-                          <Check className="w-3.5 h-3.5" />
-                          <span>Brief Copied</span>
-                        </>
-                      ) : (
-                        <>
-                          <Copy className="w-3.5 h-3.5" />
-                          <span>Copy Brief</span>
-                        </>
-                      )}
-                    </button>
+                      <a
+                        href={buildMailtoHref()}
+                        className="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold tracking-[0.05em] uppercase text-[#FAF7F2] bg-[#112F27] hover:bg-[#183E34] rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EE4D2B]"
+                      >
+                        <Send className="w-3.5 h-3.5" />
+                        <span>Open Default Mail App</span>
+                      </a>
+                    </div>
 
-                    <button
-                      type="button"
-                      onClick={() => setSubmitted(false)}
-                      className="px-3 py-3 text-xs font-semibold text-[#5D6963] hover:text-[#141A17] transition-colors whitespace-nowrap shrink-0"
-                    >
-                      Edit Message
-                    </button>
+                    <div className="flex flex-wrap items-center gap-3 pt-1">
+                      <a
+                        href={buildOutlookHref()}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-semibold text-[#36403B] bg-[#FAF7F2] border border-[#E6E0D6] hover:border-[#112F27] hover:text-[#141A17] rounded-md transition-colors whitespace-nowrap shrink-0"
+                      >
+                        <span>Outlook Web</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+
+                      <a
+                        href={buildYahooHref()}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-semibold text-[#36403B] bg-[#FAF7F2] border border-[#E6E0D6] hover:border-[#112F27] hover:text-[#141A17] rounded-md transition-colors whitespace-nowrap shrink-0"
+                      >
+                        <span>Yahoo Mail</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+
+                      <button
+                        type="button"
+                        onClick={handleCopyBrief}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-semibold text-[#112F27] bg-[#FAF7F2] border border-[#E6E0D6] hover:border-[#112F27] rounded-md transition-colors whitespace-nowrap shrink-0"
+                      >
+                        {copiedBrief ? (
+                          <>
+                            <Check className="w-3.5 h-3.5" />
+                            <span>Brief Copied</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="w-3.5 h-3.5" />
+                            <span>Copy Brief</span>
+                          </>
+                        )}
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => setSubmitted(false)}
+                        className="px-2.5 py-2.5 text-xs font-semibold text-[#5D6963] hover:text-[#141A17] transition-colors whitespace-nowrap shrink-0"
+                      >
+                        Edit Message
+                      </button>
+                    </div>
                   </div>
                 </div>
               )}
