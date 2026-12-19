@@ -1,6 +1,11 @@
+import { ArrowRight } from 'lucide-react';
 import { CAPABILITIES, PROCESS_STEPS, TOOLKIT } from '../data/portfolioData';
 
-export function CapabilitiesSection() {
+interface CapabilitiesSectionProps {
+  onSelectEngagement?: (engagementType: string) => void;
+}
+
+export function CapabilitiesSection({ onSelectEngagement }: CapabilitiesSectionProps) {
   return (
     <section
       id="capabilities"
@@ -31,7 +36,7 @@ export function CapabilitiesSection() {
           </div>
         </div>
 
-        {/* 6 Core Capabilities Grid */}
+        {/* Core Capabilities Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10 border-t border-[#E6E0D6] pt-10 lg:pt-12">
           {CAPABILITIES.map((item) => (
             <div key={item.number} className="flex flex-col">
@@ -44,6 +49,20 @@ export function CapabilitiesSection() {
               <p className="text-[14.5px] leading-[1.65] text-[#4B5650]">
                 {item.description}
               </p>
+              {item.ctaLabel && item.ctaHref && (
+                <a
+                  href={item.ctaHref}
+                  onClick={() => {
+                    if (item.engagementType && onSelectEngagement) {
+                      onSelectEngagement(item.engagementType);
+                    }
+                  }}
+                  className="inline-flex items-center gap-1.5 self-start mt-4 py-1 text-xs font-semibold tracking-[0.06em] uppercase text-[#112F27] border-b-[1.5px] border-[#112F27] hover:text-[#EE4D2B] hover:border-[#EE4D2B] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EE4D2B]"
+                >
+                  <span>{item.ctaLabel}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+              )}
             </div>
           ))}
         </div>

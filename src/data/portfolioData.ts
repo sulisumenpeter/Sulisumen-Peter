@@ -28,6 +28,9 @@ export interface CapabilityItem {
   number: string;
   title: string;
   description: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  engagementType?: string;
 }
 
 export interface ToolkitRow {
@@ -130,6 +133,15 @@ export const CAPABILITIES: CapabilityItem[] = [
     title: 'Data, Cloud & Handover',
     description:
       'PostgreSQL, Supabase, Airtable, Docker, Vercel, Netlify, Railway, Git/GitHub workflows, clear technical documentation, and practical user handover.',
+  },
+  {
+    number: '07',
+    title: 'Video Clipping',
+    description:
+      'Turn podcasts, interviews, webinars, and talking-head videos into short, captioned clips for TikTok, Instagram Reels, and YouTube Shorts. I find the strongest moments, tighten the pacing, and deliver vertical clips ready to post. No timestamps needed.',
+    ctaLabel: 'Get Two Free Sample Clips',
+    ctaHref: '#contact',
+    engagementType: 'Video Clipping',
   },
 ];
 

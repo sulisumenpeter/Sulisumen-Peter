@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import {
   ArrowUpRight,
   Check,
@@ -18,10 +18,15 @@ const ENGAGEMENT_TYPES = [
   'AI System or Agent Build',
   'Full-Stack Web / SaaS Product',
   'Workflow & CRM Automation',
+  'Video Clipping',
   'Technical Advisory',
 ];
 
-export function ContactSection() {
+interface ContactSectionProps {
+  selectedEngagement?: string | null;
+}
+
+export function ContactSection({ selectedEngagement }: ContactSectionProps) {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -30,6 +35,13 @@ export function ContactSection() {
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
   const [copiedBrief, setCopiedBrief] = useState(false);
+
+  useEffect(() => {
+    if (selectedEngagement && ENGAGEMENT_TYPES.includes(selectedEngagement)) {
+      setEngagement(selectedEngagement);
+      setSubmitted(false);
+    }
+  }, [selectedEngagement]);
 
   const handleCopyEmail = async () => {
     try {

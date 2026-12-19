@@ -14,6 +14,7 @@ const SECTION_IDS = ['home', 'capabilities', 'work', 'impact', 'contact'];
 export default function App() {
   const [activeSection, setActiveSection] = useState('home');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+  const [selectedEngagement, setSelectedEngagement] = useState<string | null>(null);
 
   useEffect(() => {
     const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
@@ -48,11 +49,11 @@ export default function App() {
 
         <main>
           <HeroSection />
-          <CapabilitiesSection />
+          <CapabilitiesSection onSelectEngagement={setSelectedEngagement} />
           <WorkSection onSelectProject={setSelectedProject} />
           <ExperienceSection />
           <RoleFitBand onSelectProject={setSelectedProject} />
-          <ContactSection />
+          <ContactSection selectedEngagement={selectedEngagement} />
         </main>
 
         {/* Quiet Editorial Footer */}

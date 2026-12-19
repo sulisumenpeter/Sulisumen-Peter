@@ -2,11 +2,26 @@ import {createRoot} from 'react-dom/client';
 import App from './App.tsx';
 import './index.css';
 
+const EXTENSION_ORIGIN_RE = /(?:chrome|moz|safari-web)-extension:\/\//i;
+
 window.addEventListener(
   'error',
   (event) => {
     const source = event.filename || '';
-    if (source.startsWith('chrome-extension://') || source.startsWith('moz-extension://')) {
+    const stack = event.error instanceof Error ? event.error.stack || '' : '';
+    if (EXTENSION_ORIGIN_RE.test(source) || EXTENSION_ORIGIN_RE.test(stack)) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  },
+  true
+);
+
+window.addEventListener(
+  'unhandledrejection',
+  (event) => {
+    const stack = event.reason instanceof Error ? event.reason.stack || '' : '';
+    if (EXTENSION_ORIGIN_RE.test(stack)) {
       event.preventDefault();
       event.stopImmediatePropagation();
     }
