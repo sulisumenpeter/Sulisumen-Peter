@@ -7,6 +7,7 @@ import { ExperienceSection } from './components/ExperienceSection';
 import { RoleFitBand } from './components/RoleFitBand';
 import { ContactSection } from './components/ContactSection';
 import { ProjectModal } from './components/ProjectModal';
+import { WhatsAppButton } from './components/WhatsAppButton';
 import { PROFILE, type ProjectItem } from './data/portfolioData';
 
 const SECTION_IDS = ['home', 'capabilities', 'work', 'impact', 'contact'];
@@ -102,6 +103,8 @@ export default function App() {
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
       />
+
+      <WhatsAppButton />
     </div>
   );
 }

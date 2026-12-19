@@ -81,6 +81,7 @@ export const PROFILE = {
   availability: 'Available for remote & international roles',
   email: 'sulisumennyibangs@gmail.com',
   phone: '+234 703 277 9814',
+  whatsappUrl: 'https://wa.me/2347032779814',
   linkedinUrl: 'https://www.linkedin.com/in/sulisumen-peter/',
   githubUrl: 'https://github.com/sulisumenpeter',
   websiteUrl: 'https://sulisumenpeter.vercel.app/',
