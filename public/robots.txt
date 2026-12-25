@@ -1,4 +1,48 @@
+# robots.txt for https://sulisumen.com.ng/
+# Allow public site access for traditional search engines and AI retrieval crawlers
+# while blocking hypothetical private routes and unused reference files.
+
 User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /assets/aistudio/portfolio_4cacc9ad.PNG
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: DuckAssistBot
 Allow: /
 
 Sitemap: https://sulisumen.com.ng/sitemap.xml

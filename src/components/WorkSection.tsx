@@ -70,9 +70,11 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
               return (
                 <button
                   key={tab.id}
+                  id={`work-tab-${tab.id}`}
                   type="button"
                   role="tab"
                   aria-selected={active}
+                  aria-controls="work-tabpanel"
                   onClick={() => setActiveCategory(tab.id)}
                   className={`px-3.5 py-2 text-xs font-semibold rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#EE4D2B] ${
                     active
@@ -87,6 +89,11 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
           </div>
         </div>
 
+        <div
+          id="work-tabpanel"
+          role="tabpanel"
+          aria-labelledby={`work-tab-${activeCategory}`}
+        >
         {/* Flagship Projects Showcase Grid (2-column architectural cards) */}
         {flagshipProjects.length > 0 && (
           <div className="mb-14">
@@ -298,6 +305,7 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
             </div>
           </div>
         )}
+        </div>
 
         {/* Additional Automation Collection Callout */}
         <div className="mt-10 bg-white border border-[#E6E0D6] rounded-xl p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">

@@ -11,7 +11,7 @@ Built as a responsive single-page editorial portfolio framed in a deep forest-gr
 - **Hero & Proof Strip**: Three-column editorial header featuring an arched headshot portrait, stacked `AI + CODE + AUTOMATION + CYBERSECURITY` pillar, direct profile/PDF links, and a four-metric impact bar.
 - **Capabilities, Toolkit & Process**: Six core engineering capabilities, a structured technical toolkit index, and a four-step architecture-to-handover workflow.
 - **Selected Work & Case Study Modal**: Category-filterable showcase of nine shipped products and systems (`RedTeam AI Labs`, `LedgerSync`, `AfriTriage`, `AegisVoice`, `ClientBridge CRM`, `CVScan AI`, `AdIntelix`, `ApexRise Consulting`, and `Autonomous Job-Hunting Agent`), complete with architectural SVG schematics, interactive architecture modal, live URLs, and GitHub links.
-- **Entrepreneurship & Delivery Impact**: Four-column delivery impact showcase highlighting projects shipped, business owners trained, CAC filings supported, and entrepreneurship programme support across six African countries.
+- **Entrepreneurship & Delivery Impact**: Four-column delivery impact showcase highlighting projects shipped, business owners trained, CAC filings supported, and entrepreneurship programme support across five African countries.
 - **Role Fit Matcher**: Interactive selector allowing hiring managers and clients to inspect role alignment across six engineering tracks and jump straight into relevant shipped projects.
 - **Contact & Brief Composer**: One-click email copy, direct contact details, downloadable 2026 Portfolio PDF, and an interactive inquiry form that formats and dispatches structured project or role briefs.
 

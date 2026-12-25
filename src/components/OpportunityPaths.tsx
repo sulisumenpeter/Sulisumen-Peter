@@ -1,4 +1,6 @@
 import { ArrowRight, BriefcaseBusiness, Building2, Handshake } from 'lucide-react';
+import { PROFILE } from '../data/portfolioData';
+import { safeExternalUrl } from '../utils/security';
 
 const PATHS = [
   {
@@ -40,7 +42,7 @@ export function OpportunityPaths({ onSelectEngagement }: { onSelectEngagement: (
             </a>
           ))}
         </div>
-        <p className="mt-5 text-sm text-[#36403B]">See <a className="font-semibold underline underline-offset-4 text-[#112F27]" href="https://lisumenq.sulisumen.com.ng/">LisumenQ</a>, a live product from Lisumen Innovative Hub, or explore the selected systems below.</p>
+        <p className="mt-5 text-sm text-[#36403B]">See <a className="font-semibold underline underline-offset-4 text-[#112F27] hover:text-[#EE4D2B] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EE4D2B]" href={safeExternalUrl(PROFILE.lisumenqRootUrl)} target="_blank" rel="noopener noreferrer">LisumenQ</a>, a live product from Lisumen Innovative Hub, or explore the selected systems below.</p>
       </div>
     </section>
   );

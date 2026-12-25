@@ -17,12 +17,12 @@ export function ExperienceSection() {
                 className="font-display font-extrabold text-[#141A17] tracking-[-0.025em] leading-[1.15]"
                 style={{ fontSize: 'clamp(1.5rem, 2.4vw, 2.15rem)', textWrap: 'balance' }}
               >
-                Practical delivery across six African countries.
+                Practical delivery across five African countries.
               </h2>
             </div>
 
             <p className="text-[13px] leading-[1.6] text-[#4B5650] max-w-md">
-              Delivery and training engagements across six African countries. Seed-funding figure reflects entrepreneurship programme support rather than client revenue.
+              Delivery and training engagements across five African countries. Seed-funding figure reflects entrepreneurship programme support rather than client revenue.
             </p>
           </div>
 

@@ -54,9 +54,11 @@ export function RoleFitBand({ onSelectProject }: RoleFitBandProps) {
                 return (
                   <button
                     key={role.id}
+                    id={`role-tab-${role.id}`}
                     type="button"
                     role="tab"
                     aria-selected={isActive}
+                    aria-controls="role-tabpanel"
                     onClick={() => setSelectedRoleId(role.id)}
                     className={`px-4 py-2.5 text-xs font-semibold rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#EE4D2B] ${
                       isActive
@@ -71,7 +73,12 @@ export function RoleFitBand({ onSelectProject }: RoleFitBandProps) {
             </div>
 
             {/* Active Role Proof Panel */}
-            <div className="bg-[#183E34] border border-[#D2E6DC]/18 rounded-2xl p-6 sm:p-7">
+            <div
+              id="role-tabpanel"
+              role="tabpanel"
+              aria-labelledby={`role-tab-${selectedRole.id}`}
+              className="bg-[#183E34] border border-[#D2E6DC]/18 rounded-2xl p-6 sm:p-7"
+            >
               <h3 className="font-display text-xl font-bold text-[#FAF7F2] tracking-[0.005em] mb-2.5">
                 {selectedRole.title}
               </h3>
