@@ -85,6 +85,7 @@ export const PROFILE = {
   linkedinUrl: 'https://www.linkedin.com/in/sulisumen-peter/',
   githubUrl: 'https://github.com/sulisumenpeter',
   websiteUrl: 'https://sulisumen.com.ng/',
+  lisumenqUrl: 'https://lisumenq.sulisumen.com.ng/ai-sales-assistant',
   automationDriveUrl:
     'https://drive.google.com/drive/folders/1bk5Rvz3cPuF7hM4FX3sSwpz6thBF9PHj?usp=sharing',
   pdfUrl: '/assets/aistudio/Sulisumen_Peter_Professional_Portfolio_2026_a32bc580.pdf',
@@ -144,6 +145,34 @@ export const CAPABILITIES: CapabilityItem[] = [
     ctaHref: '#contact',
     engagementType: 'Video Clipping',
   },
+  {
+    number: '08',
+    title: 'Search & AI Visibility',
+    description: 'Technical SEO, answer engine optimization (AEO), generative engine optimization (GEO), search-ready service pages, structured data and visibility measurement.',
+    ctaLabel: 'Explore Search & AI Visibility',
+    ctaHref: '/search-ai-visibility/',
+  },
+];
+
+export const SEARCH_VISIBILITY_PLATFORMS = ['Google', 'Bing', 'AI-powered search and assistants'];
+export const SEARCH_VISIBILITY_PILLARS = [
+  { code: 'SEO', fullName: 'Search engine optimization', title: 'Be discoverable in search', summary: 'Improve crawlability, indexability, relevance and usability.', focusPlatforms: 'Traditional search engines' },
+  { code: 'AEO', fullName: 'Answer engine optimization', title: 'Answer real customer questions', summary: 'Make service information clear and accessible with relevant structured data.', focusPlatforms: 'Search answers and assistants' },
+  { code: 'GEO', fullName: 'Generative engine optimization', title: 'Make business facts easy to understand', summary: 'Use consistent verified public information and accessible content.', focusPlatforms: 'AI-powered search experiences' },
+];
+export const SEARCH_VISIBILITY_DELIVERABLES = [
+  { number: '01', title: 'Visibility audit', description: 'Identify technical barriers, content gaps and index coverage.' },
+  { number: '02', title: 'Technical SEO', description: 'Improve sitemaps, metadata, canonical URLs, redirects and crawl controls.' },
+  { number: '03', title: 'Search-ready service pages', description: 'Create clear and helpful pages for prospective customers.' },
+  { number: '04', title: 'Structured business information', description: 'Implement relevant schema markup and consistent verified business facts.' },
+  { number: '05', title: 'AI discovery readiness', description: 'Make public content accessible to appropriate search crawlers.' },
+  { number: '06', title: 'Measurement and handover', description: 'Monitor indexing, impressions and clicks; document practical next steps.' },
+];
+export const SEARCH_VISIBILITY_FAQS = [
+  { question: 'Can you guarantee rankings or AI citations?', answer: 'No. Search and AI platforms control their own results; we improve the factors a site owner can control and measure what is observable.' },
+  { question: 'Do I need a new website?', answer: 'Not necessarily. We start by reviewing your current site and scope improvements based on what it needs.' },
+  { question: 'How long will results take?', answer: 'That depends on the technical work, competition, and how search platforms crawl and index the site.' },
+  { question: 'How much does it cost?', answer: 'Pricing depends on website size and the scope of improvements. A quote is agreed before implementation.' },
 ];
 
 export const TOOLKIT: ToolkitRow[] = [

@@ -77,6 +77,9 @@ export default function App() {
               >
                 Selected Work
               </a>
+              <a href="/search-ai-visibility/" className="hover:text-[#141A17] transition-colors whitespace-nowrap">
+                Search &amp; AI Visibility
+              </a>
               <a
                 href={PROFILE.githubUrl}
                 target="_blank"
