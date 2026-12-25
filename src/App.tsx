@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { TopNav } from './components/TopNav';
 import { HeroSection } from './components/HeroSection';
+import { OpportunityPaths } from './components/OpportunityPaths';
 import { CapabilitiesSection } from './components/CapabilitiesSection';
 import { WorkSection } from './components/WorkSection';
 import { ExperienceSection } from './components/ExperienceSection';
@@ -16,6 +17,11 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('home');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [selectedEngagement, setSelectedEngagement] = useState<string | null>(null);
+  const [engagementRevision, setEngagementRevision] = useState(0);
+  const chooseEngagement = (engagement: string) => {
+    setSelectedEngagement(engagement);
+    setEngagementRevision((revision) => revision + 1);
+  };
 
   useEffect(() => {
     const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(
@@ -50,11 +56,12 @@ export default function App() {
 
         <main>
           <HeroSection />
-          <CapabilitiesSection onSelectEngagement={setSelectedEngagement} />
+          <OpportunityPaths onSelectEngagement={chooseEngagement} />
+          <CapabilitiesSection onSelectEngagement={chooseEngagement} />
           <WorkSection onSelectProject={setSelectedProject} />
           <ExperienceSection />
           <RoleFitBand onSelectProject={setSelectedProject} />
-          <ContactSection selectedEngagement={selectedEngagement} />
+          <ContactSection selectedEngagement={selectedEngagement} engagementRevision={engagementRevision} />
         </main>
 
         {/* Quiet Editorial Footer */}

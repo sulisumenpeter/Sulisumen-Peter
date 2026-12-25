@@ -15,6 +15,8 @@ import { PROFILE } from '../data/portfolioData';
 
 const ENGAGEMENT_TYPES = [
   'Full-Time / Remote Role',
+  'Business Project / Consulting',
+  'Co-founder / Product Partnership',
   'AI System or Agent Build',
   'Full-Stack Web / SaaS Product',
   'Workflow & CRM Automation',
@@ -24,9 +26,10 @@ const ENGAGEMENT_TYPES = [
 
 interface ContactSectionProps {
   selectedEngagement?: string | null;
+  engagementRevision?: number;
 }
 
-export function ContactSection({ selectedEngagement }: ContactSectionProps) {
+export function ContactSection({ selectedEngagement, engagementRevision }: ContactSectionProps) {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -41,7 +44,7 @@ export function ContactSection({ selectedEngagement }: ContactSectionProps) {
       setEngagement(selectedEngagement);
       setSubmitted(false);
     }
-  }, [selectedEngagement]);
+  }, [selectedEngagement, engagementRevision]);
 
   const handleCopyEmail = async () => {
     try {
@@ -130,7 +133,7 @@ export function ContactSection({ selectedEngagement }: ContactSectionProps) {
               Let&apos;s build useful software.
             </h2>
             <p className="text-[15.5px] leading-[1.68] text-[#36403B] mb-8">
-              Available for remote and international roles across AI engineering, full-stack software development, backend systems, workflow automation, and technical solutions consulting.
+              Available for worldwide remote software and systems roles, paid business projects through Lisumen Innovative Hub, and serious conversations with complementary early-stage founders.
             </p>
 
             {/* Contact Info Rows */}
@@ -225,10 +228,10 @@ export function ContactSection({ selectedEngagement }: ContactSectionProps) {
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   <div>
                     <h3 className="font-display text-xl font-bold text-[#141A17] mb-1">
-                      Send a Project or Role Brief
+                      Start a project, role or partnership conversation
                     </h3>
                     <p className="text-[13.5px] text-[#5D6963]">
-                      Outline your role, system requirements, or timeline to prepare a structured inquiry.
+                      Outline the role, business problem, or product idea. Your brief stays in this browser until you choose a mail app and send it.
                     </p>
                   </div>
 
@@ -281,6 +284,7 @@ export function ContactSection({ selectedEngagement }: ContactSectionProps) {
                             key={type}
                             type="button"
                             onClick={() => setEngagement(type)}
+                            aria-pressed={selected}
                             className={`px-3.5 py-2 text-xs font-semibold rounded-md border transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#EE4D2B] ${
                               selected
                                 ? 'bg-[#112F27] text-[#FAF7F2] border-[#112F27]'
@@ -299,7 +303,7 @@ export function ContactSection({ selectedEngagement }: ContactSectionProps) {
                       htmlFor="contact-message"
                       className="block text-xs font-semibold text-[#141A17] mb-1.5"
                     >
-                      Project Scope or Role Details
+                      Project, role or partnership details
                     </label>
                     <textarea
                       id="contact-message"
@@ -307,7 +311,7 @@ export function ContactSection({ selectedEngagement }: ContactSectionProps) {
                       required
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      placeholder="Share the problem you are solving, tech stack, or role details..."
+                      placeholder="Share the business problem, role, or product idea and what you hope to achieve..."
                       className="w-full p-3.5 rounded-lg bg-[#FAF7F2] border border-[#E6E0D6] text-[14.5px] text-[#141A17] placeholder:text-[#8E9691] focus:outline-none focus:border-[#112F27] resize-y"
                     />
                   </div>
