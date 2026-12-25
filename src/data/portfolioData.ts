@@ -74,17 +74,17 @@ export interface RoleFitItem {
 export const PROFILE = {
   name: 'Sulisumen Peter',
   brandWordmark: 'SULISUMEN PETER',
-  headlineKicker: 'AI Intelligent Systems & Full-Stack Engineering',
+  headlineKicker: 'Software & Intelligent Systems Engineering',
   headline: 'Intelligent systems engineered to work reliably.',
   lead: 'I design and build software products, AI-powered applications, and automated business systems, owning the full path from architecture and APIs to deployment and handover.',
   location: 'Lagos, Nigeria',
-  availability: 'Available for remote & international roles',
+  availability: 'Open to worldwide remote roles, projects & partnerships',
   email: 'sulisumennyibangs@gmail.com',
   phone: '+234 703 277 9814',
   whatsappUrl: 'https://wa.me/2347032779814',
   linkedinUrl: 'https://www.linkedin.com/in/sulisumen-peter/',
   githubUrl: 'https://github.com/sulisumenpeter',
-  websiteUrl: 'https://sulisumenpeter.vercel.app/',
+  websiteUrl: 'https://sulisumen.com.ng/',
   automationDriveUrl:
     'https://drive.google.com/drive/folders/1bk5Rvz3cPuF7hM4FX3sSwpz6thBF9PHj?usp=sharing',
   pdfUrl: '/assets/aistudio/Sulisumen_Peter_Professional_Portfolio_2026_a32bc580.pdf',
@@ -161,7 +161,7 @@ export const TOOLKIT: ToolkitRow[] = [
   },
   {
     category: 'Automation & Integrations',
-    items: ['n8n', 'Make.com', 'Zapier', 'REST APIs', 'Webhooks', 'Paystack', 'Twilio', 'WhatsApp'],
+    items: ['n8n', 'Make.com', 'Zapier', 'REST APIs', 'Webhooks', 'Paystack', 'Twilio', 'WhatsApp', 'Model Context Protocol (MCP)'],
   },
   {
     category: 'Cloud & Delivery',
@@ -419,7 +419,7 @@ export const ENTREPRENEURSHIP_IMPACT = [
 export const ROLE_FITS: RoleFitItem[] = [
   {
     id: 'applied-ai',
-    title: 'Applied AI Engineer',
+    title: 'Intelligent Systems Engineer',
     summary:
       'Build and integrate LLM-powered applications, structured extraction pipelines, multi-provider model APIs, and production AI product features.',
     relatedProjectIds: ['redteam-ai-labs', 'afritriage', 'cvscan-ai'],
@@ -427,7 +427,7 @@ export const ROLE_FITS: RoleFitItem[] = [
   },
   {
     id: 'ai-automation',
-    title: 'AI Automation Engineer',
+    title: 'Automation & Integration Engineer',
     summary:
       'Design resilient end-to-end workflows uniting CRMs, webhooks, third-party APIs, enrichment tools, and AI decision nodes for real operational leverage.',
     relatedProjectIds: ['clientbridge-crm', 'autonomous-job-agent', 'ledgersync'],
@@ -472,5 +472,5 @@ export const WHY_CONSIDER_ME = [
   'Track record of shipped websites, SaaS apps, APIs, AI systems, and workflows backed by live deployments and public GitHub repositories.',
   'Fluency in both operational realities and engineering trade-offs, communicating clearly with engineers and business stakeholders alike.',
   'Cybersecurity-first discipline across permissions, deterministic policy controls, adversarial testing, and auditability.',
-  'Proven delivery leadership through founding a consultancy and training 500+ business owners across six African countries.',
+  'Proven delivery leadership through founding a consultancy and training 500+ learners across five African countries.',
 ];
