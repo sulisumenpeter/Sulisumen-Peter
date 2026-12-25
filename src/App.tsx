@@ -87,18 +87,15 @@ export default function App() {
                 Work Together
               </a>
               <a
-                href="#search-visibility"
-                className="hover:text-[#141A17] transition-colors whitespace-nowrap"
-              >
-                Search &amp; AI Visibility
-              </a>
-              <a
                 href="#work"
                 className="hover:text-[#141A17] transition-colors whitespace-nowrap"
               >
                 Selected Work
               </a>
-              <a href="/search-ai-visibility/" className="hover:text-[#141A17] transition-colors whitespace-nowrap">
+              <a
+                href="/search-ai-visibility/"
+                className="hover:text-[#141A17] transition-colors whitespace-nowrap"
+              >
                 Search &amp; AI Visibility
               </a>
               <a

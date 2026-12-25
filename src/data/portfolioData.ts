@@ -85,6 +85,7 @@ export const PROFILE = {
   linkedinUrl: 'https://www.linkedin.com/in/sulisumen-peter/',
   githubUrl: 'https://github.com/sulisumenpeter',
   websiteUrl: 'https://sulisumen.com.ng/',
+  lisumenqRootUrl: 'https://lisumenq.sulisumen.com.ng/',
   lisumenqUrl: 'https://lisumenq.sulisumen.com.ng/ai-sales-assistant',
   automationDriveUrl:
     'https://drive.google.com/drive/folders/1bk5Rvz3cPuF7hM4FX3sSwpz6thBF9PHj?usp=sharing',
@@ -96,7 +97,7 @@ export const HERO_METRICS = [
   { value: '10+', label: 'Years Across IT', context: 'Consulting, systems & delivery' },
   { value: '100+', label: 'Projects Delivered', context: 'Web, SaaS, AI & automation' },
   { value: '500+', label: 'Owners Trained', context: 'Digital skills & adoption' },
-  { value: '6', label: 'African Countries', context: 'Cross-border advisory reach' },
+  { value: '5', label: 'African Countries', context: 'Cross-border advisory reach' },
 ];
 
 export const CAPABILITIES: CapabilityItem[] = [
