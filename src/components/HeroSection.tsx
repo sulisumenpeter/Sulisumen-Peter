@@ -15,6 +15,7 @@ import {
   CalendarClock,
 } from 'lucide-react';
 import { HERO_METRICS, PROFILE } from '../data/portfolioData';
+import { safeExternalUrl } from '../utils/security';
 
 const METRIC_ICONS = [CalendarClock, Briefcase, Users, Globe];
 
@@ -156,7 +157,7 @@ export function HeroSection() {
             {/* Direct Profile Links */}
             <div className="flex items-center lg:justify-center gap-2.5">
               <a
-                href={PROFILE.githubUrl}
+                href={safeExternalUrl(PROFILE.githubUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub profile"
@@ -166,7 +167,7 @@ export function HeroSection() {
                 <Github className="w-4 h-4" />
               </a>
               <a
-                href={PROFILE.linkedinUrl}
+                href={safeExternalUrl(PROFILE.linkedinUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"
@@ -176,7 +177,7 @@ export function HeroSection() {
                 <Linkedin className="w-4 h-4" />
               </a>
               <a
-                href={`mailto:${PROFILE.email}`}
+                href={safeExternalUrl(`mailto:${PROFILE.email}`)}
                 aria-label="Email Sulisumen Peter"
                 title={PROFILE.email}
                 className="w-10 h-10 rounded-full bg-[#141A17] text-[#FAF7F2] hover:bg-[#EE4D2B] transition-colors duration-150 flex items-center justify-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EE4D2B]"
@@ -184,7 +185,7 @@ export function HeroSection() {
                 <Mail className="w-4 h-4" />
               </a>
               <a
-                href={PROFILE.pdfUrl}
+                href={safeExternalUrl(PROFILE.pdfUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Download 2026 Portfolio PDF"

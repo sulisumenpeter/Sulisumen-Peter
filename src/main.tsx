@@ -80,9 +80,16 @@ function forcefullyHideElement(el: Element): void {
 
 function purgeInjectedNetlifyStickers(): void {
   const root = document.getElementById('root');
-  const candidates = Array.from(document.body.children).filter((child) => child !== root);
+  if (!document.body) return;
+
+  const candidates = Array.from(document.body.children).filter(
+    (child) => child !== root && !root?.contains(child)
+  );
 
   for (const child of candidates) {
+    const tag = child.tagName.toLowerCase();
+    if (tag === 'script' || tag === 'style' || tag === 'link') continue;
+
     if (isNetlifyStickerElement(child)) {
       forcefullyHideElement(child);
       continue;
@@ -91,7 +98,7 @@ function purgeInjectedNetlifyStickers(): void {
       'iframe, a[href*="netlify.com"], [id*="netlify" i], [class*="netlify" i], [data-netlify-drawer], [data-netlify-badge]'
     );
     nestedMatches.forEach((match) => {
-      if (isNetlifyStickerElement(match)) {
+      if (match !== root && !root?.contains(match) && isNetlifyStickerElement(match)) {
         forcefullyHideElement(match);
       }
     });
@@ -100,8 +107,16 @@ function purgeInjectedNetlifyStickers(): void {
 
 purgeInjectedNetlifyStickers();
 
-const netlifyObserver = new MutationObserver(() => {
-  purgeInjectedNetlifyStickers();
+const netlifyObserver = new MutationObserver((mutations) => {
+  const root = document.getElementById('root');
+  const hasExternalAddition = mutations.some((mutation) => {
+    if (mutation.type !== 'childList' || mutation.addedNodes.length === 0) return false;
+    if (root && (mutation.target === root || root.contains(mutation.target))) return false;
+    return true;
+  });
+  if (hasExternalAddition) {
+    purgeInjectedNetlifyStickers();
+  }
 });
 netlifyObserver.observe(document.body, { childList: true, subtree: true });
 

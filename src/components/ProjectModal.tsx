@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { ArrowUpRight, CheckCircle2, Github, X } from 'lucide-react';
 import type { ProjectItem } from '../data/portfolioData';
 import { ProjectSchematic } from './ProjectSchematic';
+import { safeExternalUrl } from '../utils/security';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -113,9 +114,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
           {/* Action Row */}
           <div className="flex flex-wrap items-center gap-3 pt-2">
-            {project.liveUrl && (
+            {safeExternalUrl(project.liveUrl) && (
               <a
-                href={project.liveUrl}
+                href={safeExternalUrl(project.liveUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold tracking-[0.05em] uppercase text-white bg-[#EE4D2B] hover:bg-[#D83E1E] rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112F27]"
@@ -125,9 +126,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </a>
             )}
 
-            {project.githubUrl && (
+            {safeExternalUrl(project.githubUrl) && (
               <a
-                href={project.githubUrl}
+                href={safeExternalUrl(project.githubUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold tracking-[0.05em] uppercase text-[#112F27] bg-white border border-[#112F27]/20 hover:border-[#112F27] rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EE4D2B]"
@@ -137,9 +138,9 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </a>
             )}
 
-            {project.relatedUrl && (
+            {safeExternalUrl(project.relatedUrl) && (
               <a
-                href={project.relatedUrl}
+                href={safeExternalUrl(project.relatedUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-3 text-xs font-semibold text-[#183E34] hover:text-[#EE4D2B] transition-colors whitespace-nowrap shrink-0"

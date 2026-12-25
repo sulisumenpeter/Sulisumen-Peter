@@ -7,6 +7,7 @@ import {
   type ProjectItem,
 } from '../data/portfolioData';
 import { ProjectSchematic } from './ProjectSchematic';
+import { safeExternalUrl } from '../utils/security';
 
 interface WorkSectionProps {
   onSelectProject: (project: ProjectItem) => void;
@@ -175,9 +176,9 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
                     </button>
 
                     <div className="flex items-center gap-4">
-                      {project.liveUrl && (
+                      {safeExternalUrl(project.liveUrl) && (
                         <a
-                          href={project.liveUrl}
+                          href={safeExternalUrl(project.liveUrl)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 text-xs font-semibold text-[#EE4D2B] hover:text-[#D83E1E] transition-colors py-1.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EE4D2B]"
@@ -186,9 +187,9 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
                           <ArrowUpRight className="w-3.5 h-3.5" />
                         </a>
                       )}
-                      {project.githubUrl && (
+                      {safeExternalUrl(project.githubUrl) && (
                         <a
-                          href={project.githubUrl}
+                          href={safeExternalUrl(project.githubUrl)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 text-xs font-medium text-[#36403B] hover:text-[#141A17] transition-colors py-1.5 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EE4D2B]"
@@ -268,9 +269,9 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
                     </button>
 
                     <div className="flex items-center gap-4 pt-1">
-                      {project.liveUrl && (
+                      {safeExternalUrl(project.liveUrl) && (
                         <a
-                          href={project.liveUrl}
+                          href={safeExternalUrl(project.liveUrl)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 text-xs font-semibold text-[#EE4D2B] hover:text-[#D83E1E] transition-colors whitespace-nowrap shrink-0"
@@ -279,9 +280,9 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
                           <ArrowUpRight className="w-3.5 h-3.5" />
                         </a>
                       )}
-                      {project.githubUrl && (
+                      {safeExternalUrl(project.githubUrl) && (
                         <a
-                          href={project.githubUrl}
+                          href={safeExternalUrl(project.githubUrl)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 text-xs font-medium text-[#36403B] hover:text-[#141A17] transition-colors whitespace-nowrap shrink-0"
@@ -309,7 +310,7 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
             </p>
           </div>
           <a
-            href={PROFILE.automationDriveUrl}
+            href={safeExternalUrl(PROFILE.automationDriveUrl)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-5 py-3 text-xs font-semibold tracking-[0.04em] uppercase text-[#FAF7F2] bg-[#112F27] hover:bg-[#183E34] rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EE4D2B]"

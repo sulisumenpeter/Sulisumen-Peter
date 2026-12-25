@@ -1,9 +1,13 @@
 import { PROFILE } from '../data/portfolioData';
+import { safeExternalUrl } from '../utils/security';
 
 export function WhatsAppButton() {
+  const href = safeExternalUrl(PROFILE.whatsappUrl);
+  if (!href) return null;
+
   return (
     <a
-      href={PROFILE.whatsappUrl}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Chat on WhatsApp (${PROFILE.phone})`}

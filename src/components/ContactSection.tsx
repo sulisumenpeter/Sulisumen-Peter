@@ -12,6 +12,14 @@ import {
   Send,
 } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
+import {
+  MAX_CONTACT_EMAIL_LENGTH,
+  MAX_CONTACT_MESSAGE_LENGTH,
+  MAX_CONTACT_NAME_LENGTH,
+  safeExternalUrl,
+  sanitizeMultiLine,
+  sanitizeSingleLine,
+} from '../utils/security';
 
 const ENGAGEMENT_TYPES = [
   'Full-Time / Remote Role',
@@ -20,6 +28,7 @@ const ENGAGEMENT_TYPES = [
   'AI System or Agent Build',
   'Full-Stack Web / SaaS Product',
   'Workflow & CRM Automation',
+  'Search & AI Visibility (SEO, AEO & GEO)',
   'Video Clipping',
   'Technical Advisory',
 ];
@@ -56,55 +65,91 @@ export function ContactSection({ selectedEngagement, engagementRevision }: Conta
     }
   };
 
+  const getSafeEngagement = () =>
+    ENGAGEMENT_TYPES.includes(engagement) ? engagement : ENGAGEMENT_TYPES[0];
+
   const buildEmailPayload = () => {
-    const subject = `[Portfolio Inquiry] ${engagement} - ${name.trim() || 'New Contact'}`;
+    const safeName = sanitizeSingleLine(name, MAX_CONTACT_NAME_LENGTH);
+    const safeEmail = sanitizeSingleLine(email, MAX_CONTACT_EMAIL_LENGTH);
+    const safeEngagement = getSafeEngagement();
+    const safeMessage = sanitizeMultiLine(message, MAX_CONTACT_MESSAGE_LENGTH);
+
+    const subject = `[Portfolio Inquiry] ${safeEngagement} - ${safeName || 'New Contact'}`;
     const body = [
-      `Name: ${name.trim()}`,
-      `Email: ${email.trim()}`,
-      `Engagement Type: ${engagement}`,
+      `Name: ${safeName}`,
+      `Email: ${safeEmail}`,
+      `Engagement Type: ${safeEngagement}`,
       '',
       'Brief:',
-      message.trim(),
+      safeMessage,
     ].join('\n');
     return { subject, body };
   };
 
   const buildMailtoHref = () => {
     const { subject, body } = buildEmailPayload();
-    return `mailto:${PROFILE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    return (
+      safeExternalUrl(
+        `mailto:${PROFILE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+      ) ?? `mailto:${PROFILE.email}`
+    );
   };
 
   const buildGmailHref = () => {
     const { subject, body } = buildEmailPayload();
-    return `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PROFILE.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    return (
+      safeExternalUrl(
+        `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(PROFILE.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+      ) ?? `mailto:${PROFILE.email}`
+    );
   };
 
   const buildOutlookHref = () => {
     const { subject, body } = buildEmailPayload();
-    return `https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(PROFILE.email)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    return (
+      safeExternalUrl(
+        `https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(PROFILE.email)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+      ) ?? `mailto:${PROFILE.email}`
+    );
   };
 
   const buildYahooHref = () => {
     const { subject, body } = buildEmailPayload();
-    return `https://compose.mail.yahoo.com/?to=${encodeURIComponent(PROFILE.email)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    return (
+      safeExternalUrl(
+        `https://compose.mail.yahoo.com/?to=${encodeURIComponent(PROFILE.email)}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+      ) ?? `mailto:${PROFILE.email}`
+    );
   };
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim() || !message.trim()) {
+    const safeName = sanitizeSingleLine(name, MAX_CONTACT_NAME_LENGTH);
+    const safeEmail = sanitizeSingleLine(email, MAX_CONTACT_EMAIL_LENGTH);
+    const safeMessage = sanitizeMultiLine(message, MAX_CONTACT_MESSAGE_LENGTH);
+
+    if (!safeName || !safeEmail || !safeMessage) {
       setError('Please enter your name, email address, and a brief description of your project or role.');
       return;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(safeEmail)) {
       setError('Please enter a valid email address.');
       return;
     }
+    setName(safeName);
+    setEmail(safeEmail);
+    setEngagement(getSafeEngagement());
+    setMessage(safeMessage);
     setError('');
     setSubmitted(true);
   };
 
   const handleCopyBrief = async () => {
-    const text = `To: ${PROFILE.email}\nEngagement: ${engagement}\nFrom: ${name} (${email})\n\n${message}`;
+    const safeName = sanitizeSingleLine(name, MAX_CONTACT_NAME_LENGTH);
+    const safeEmail = sanitizeSingleLine(email, MAX_CONTACT_EMAIL_LENGTH);
+    const safeEngagement = getSafeEngagement();
+    const safeMessage = sanitizeMultiLine(message, MAX_CONTACT_MESSAGE_LENGTH);
+    const text = `To: ${PROFILE.email}\nEngagement: ${safeEngagement}\nFrom: ${safeName} (${safeEmail})\n\n${safeMessage}`;
     try {
       await navigator.clipboard.writeText(text);
       setCopiedBrief(true);
@@ -198,7 +243,7 @@ export function ContactSection({ selectedEngagement, engagementRevision }: Conta
               </a>
 
               <a
-                href={PROFILE.linkedinUrl}
+                href={safeExternalUrl(PROFILE.linkedinUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-3 text-xs font-semibold text-[#141A17] bg-white border border-[#E6E0D6] hover:border-[#EE4D2B] hover:text-[#EE4D2B] rounded-md transition-colors whitespace-nowrap shrink-0"
@@ -209,7 +254,7 @@ export function ContactSection({ selectedEngagement, engagementRevision }: Conta
               </a>
 
               <a
-                href={PROFILE.githubUrl}
+                href={safeExternalUrl(PROFILE.githubUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-3 text-xs font-semibold text-[#141A17] bg-white border border-[#E6E0D6] hover:border-[#EE4D2B] hover:text-[#EE4D2B] rounded-md transition-colors whitespace-nowrap shrink-0"
@@ -247,6 +292,8 @@ export function ContactSection({ selectedEngagement, engagementRevision }: Conta
                         id="contact-name"
                         type="text"
                         required
+                        autoComplete="name"
+                        maxLength={MAX_CONTACT_NAME_LENGTH}
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Jane Doe"
@@ -264,6 +311,8 @@ export function ContactSection({ selectedEngagement, engagementRevision }: Conta
                         id="contact-email"
                         type="email"
                         required
+                        autoComplete="email"
+                        maxLength={MAX_CONTACT_EMAIL_LENGTH}
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="jane@company.com"
@@ -309,11 +358,15 @@ export function ContactSection({ selectedEngagement, engagementRevision }: Conta
                       id="contact-message"
                       rows={4}
                       required
+                      maxLength={MAX_CONTACT_MESSAGE_LENGTH}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="Share the business problem, role, or product idea and what you hope to achieve..."
                       className="w-full p-3.5 rounded-lg bg-[#FAF7F2] border border-[#E6E0D6] text-[14.5px] text-[#141A17] placeholder:text-[#8E9691] focus:outline-none focus:border-[#112F27] resize-y"
                     />
+                    <p className="mt-1.5 text-[11.5px] text-[#5D6963] text-right tabular-nums">
+                      {message.length} / {MAX_CONTACT_MESSAGE_LENGTH}
+                    </p>
                   </div>
 
                   {error && (

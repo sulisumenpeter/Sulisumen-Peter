@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { CAPABILITIES, PROCESS_STEPS, TOOLKIT } from '../data/portfolioData';
+import { safeAnchorHref } from '../utils/security';
 
 interface CapabilitiesSectionProps {
   onSelectEngagement?: (engagementType: string) => void;
@@ -9,7 +10,7 @@ export function CapabilitiesSection({ onSelectEngagement }: CapabilitiesSectionP
   return (
     <section
       id="capabilities"
-      className="border-t border-[#E6E0D6] bg-[#FAF7F2] py-16 sm:py-20 lg:py-24"
+      className="border-t border-[#E6E0D6] bg-[#FAF7F2] py-16 sm:py-20 lg:py-24 scroll-mt-20"
     >
       <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12">
         {/* Section Header */}
@@ -49,9 +50,9 @@ export function CapabilitiesSection({ onSelectEngagement }: CapabilitiesSectionP
               <p className="text-[14.5px] leading-[1.65] text-[#4B5650]">
                 {item.description}
               </p>
-              {item.ctaLabel && item.ctaHref && (
+              {item.ctaLabel && safeAnchorHref(item.ctaHref) && (
                 <a
-                  href={item.ctaHref}
+                  href={safeAnchorHref(item.ctaHref)}
                   onClick={() => {
                     if (item.engagementType && onSelectEngagement) {
                       onSelectEngagement(item.engagementType);
