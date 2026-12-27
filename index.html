@@ -6,6 +6,22 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.svg" />
     <meta name="theme-color" content="#112F27" />
+    <style>
+      /* Keep the crawlable, no-script portfolio summary without flashing it before React mounts. */
+      .portfolio-fallback { visibility: hidden; animation: portfolio-show-fallback 0s 7s forwards; }
+      .portfolio-first-paint {
+        position: fixed; inset: 0; z-index: 100; display: grid; place-items: center;
+        background: #FAF7F2; color: #112F27; font-family: system-ui, sans-serif;
+        animation: portfolio-hide-splash 0s 7s forwards;
+      }
+      .portfolio-first-paint-inner { text-align: center; padding: 1.5rem; }
+      .portfolio-first-paint-logo { display: block; font-weight: 800; font-size: 1.1rem; letter-spacing: .08em; }
+      .portfolio-first-paint-label { display: block; margin-top: .7rem; color: #36403B; font-size: .875rem; }
+      .portfolio-first-paint-accent { display: inline-block; margin-bottom: 1rem; width: 2.5rem; height: .25rem; border-radius: 999px; background: #EE4D2B; }
+      @keyframes portfolio-show-fallback { to { visibility: visible; } }
+      @keyframes portfolio-hide-splash { to { visibility: hidden; pointer-events: none; } }
+    </style>
+    <noscript><style>.portfolio-fallback { visibility: visible; animation: none; } .portfolio-first-paint { display: none; animation: none; }</style></noscript>
     <title>Sulisumen Peter | Software, Intelligent Systems &amp; Automation</title>
     <meta
       name="description"
@@ -35,7 +51,14 @@
   </head>
   <body class="bg-[#112F27] text-[#141A17] antialiased selection:bg-[#EE4D2B]/15 selection:text-[#112F27]">
     <div id="root">
-      <main style="max-width:72rem;margin:0 auto;padding:2rem;color:#141A17;background:#FAF7F2">
+      <div class="portfolio-first-paint" role="status" aria-live="polite">
+        <div class="portfolio-first-paint-inner">
+          <span class="portfolio-first-paint-accent" aria-hidden="true"></span>
+          <span class="portfolio-first-paint-logo">SULISUMEN PETER</span>
+          <span class="portfolio-first-paint-label">Loading portfolio...</span>
+        </div>
+      </div>
+      <main class="portfolio-fallback" style="max-width:72rem;margin:0 auto;padding:2rem;color:#141A17;background:#FAF7F2">
         <h1>Sulisumen Peter: Software and Intelligent Systems Engineer</h1>
         <p>I design and build reliable software, AI-enabled systems, API integrations and business automation through Lisumen Innovative Hub, based in Lagos, Nigeria.</p>
         <h2>Choose the outcome you need</h2>
