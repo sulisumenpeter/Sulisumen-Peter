@@ -169,16 +169,16 @@ export function ContactSection({ selectedEngagement, engagementRevision }: Conta
           {/* Left Column: Direct Contact Details & PDF Download */}
           <div className="lg:col-span-5">
             <p className="text-[13px] font-semibold tracking-[0.04em] text-[#183E34] mb-3">
-              Start a Conversation
+              Your next step
             </p>
             <h2
               className="font-display font-extrabold text-[#141A17] tracking-[-0.025em] leading-[1.12] mb-4"
               style={{ fontSize: 'clamp(1.75rem, 2.8vw, 2.5rem)', textWrap: 'balance' }}
             >
-              Let&apos;s build useful software.
+              Move from idea to a working system.
             </h2>
             <p className="text-[15.5px] leading-[1.68] text-[#36403B] mb-8">
-              Available for worldwide remote software and systems roles, paid business projects through Lisumen Innovative Hub, and serious conversations with complementary early-stage founders.
+              Tell me what you want to achieve: a business system that works, a remote engineering role filled, or a product built with the right partner. We can clarify the scope and next step.
             </p>
 
             {/* Contact Info Rows */}
@@ -273,7 +273,7 @@ export function ContactSection({ selectedEngagement, engagementRevision }: Conta
                 <form onSubmit={handleSubmit} noValidate className="space-y-5">
                   <div>
                     <h3 className="font-display text-xl font-bold text-[#141A17] mb-1">
-                      Start a project, role or partnership conversation
+                      Share the result you want
                     </h3>
                     <p className="text-[13.5px] text-[#5D6963]">
                       Outline the role, business problem, or product idea. Your brief stays in this browser until you choose a mail app and send it.
@@ -381,7 +381,7 @@ export function ContactSection({ selectedEngagement, engagementRevision }: Conta
                       className="inline-flex items-center gap-2 px-6 py-3.5 text-xs font-semibold tracking-[0.06em] uppercase text-white bg-[#EE4D2B] hover:bg-[#D83E1E] rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112F27]"
                     >
                       <Send className="w-3.5 h-3.5" />
-                      <span>Prepare Inquiry</span>
+                      <span>Prepare Your Brief</span>
                     </button>
                     <span className="text-xs text-[#5D6963]">
                       Direct response via {PROFILE.email}

@@ -62,7 +62,7 @@ export function HeroSection() {
               href="#collaborate"
               className="inline-flex items-center py-2 text-xs font-semibold tracking-[0.06em] uppercase text-[#112F27] border-b-[1.5px] border-[#112F27] hover:text-[#EE4D2B] hover:border-[#EE4D2B] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#EE4D2B]"
             >
-              Work With Me
+              Explore Solutions
             </a>
           </div>
         </div>

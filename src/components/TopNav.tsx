@@ -64,7 +64,7 @@ export function TopNav({ activeSection }: TopNavProps) {
             href="#collaborate"
             className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-xs font-semibold tracking-[0.06em] uppercase text-white bg-[#EE4D2B] hover:bg-[#D83E1E] rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112F27]"
           >
-            Work With Me
+            Explore Solutions
           </a>
 
           <button
@@ -107,7 +107,7 @@ export function TopNav({ activeSection }: TopNavProps) {
               onClick={() => setMobileOpen(false)}
               className="mt-2 inline-flex items-center justify-center px-5 py-3 text-xs font-semibold tracking-[0.06em] uppercase text-white bg-[#EE4D2B] hover:bg-[#D83E1E] rounded-md transition-colors"
             >
-              Work With Me
+              Explore Solutions
             </a>
           </nav>
         </div>
