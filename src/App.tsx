@@ -84,7 +84,7 @@ export default function App() {
                 href="#collaborate"
                 className="hover:text-[#141A17] transition-colors whitespace-nowrap"
               >
-                Work Together
+                Explore Solutions
               </a>
               <a
                 href="#work"

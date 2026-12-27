@@ -4,19 +4,19 @@ import { safeExternalUrl } from '../utils/security';
 
 const PATHS = [
   {
-    title: 'Hire me',
+    title: 'Hire a systems engineer',
     description: 'Recruit for a worldwide remote software, intelligent systems, automation or integration role.',
     engagement: 'Full-Time / Remote Role',
     icon: BriefcaseBusiness,
   },
   {
-    title: 'Work with my company',
-    description: 'Bring a real business problem to Lisumen Innovative Hub for custom software, integrations, automation or training.',
+    title: 'Solve a business problem',
+    description: 'Get a website, software, integration or training tailored to your business by Lisumen Innovative Hub.',
     engagement: 'Business Project / Consulting',
     icon: Building2,
   },
   {
-    title: 'Build with me',
+    title: 'Build a product together',
     description: 'Explore a product partnership if you bring a strong complementary business, sales or distribution capability.',
     engagement: 'Co-founder / Product Partnership',
     icon: Handshake,
@@ -28,8 +28,8 @@ export function OpportunityPaths({ onSelectEngagement }: { onSelectEngagement: (
     <section id="collaborate" aria-labelledby="collaborate-heading" className="border-y border-[#E6E0D6] bg-[#E4F0EA]/50 scroll-mt-20">
       <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-14">
         <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-3 mb-7">
-          <h2 id="collaborate-heading" className="font-display text-2xl sm:text-3xl font-extrabold text-[#112F27] tracking-[-0.025em]">Let's work together.</h2>
-          <p className="text-sm text-[#36403B]">Choose the conversation that fits what you need.</p>
+          <h2 id="collaborate-heading" className="font-display text-2xl sm:text-3xl font-extrabold text-[#112F27] tracking-[-0.025em]">Choose the outcome you need.</h2>
+          <p className="text-sm text-[#36403B]">Select the path that fits your goal.</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {PATHS.map(({ title, description, engagement, icon: Icon }) => (
@@ -38,7 +38,7 @@ export function OpportunityPaths({ onSelectEngagement }: { onSelectEngagement: (
               <Icon aria-hidden="true" className="w-6 h-6 text-[#183E34]" />
               <h3 className="font-display text-lg font-extrabold text-[#141A17]">{title}</h3>
               <p className="text-sm leading-relaxed text-[#36403B] flex-1">{description}</p>
-              <span aria-hidden="true" className="inline-flex items-center gap-2 text-sm font-semibold text-[#183E34]">Start a conversation <ArrowRight className="w-4 h-4" /></span>
+              <span aria-hidden="true" className="inline-flex items-center gap-2 text-sm font-semibold text-[#183E34]">Share your brief <ArrowRight className="w-4 h-4" /></span>
             </a>
           ))}
         </div>
