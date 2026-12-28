@@ -95,6 +95,12 @@ export default function App() {
                 Selected Work
               </a>
               <a
+                href="/websites/"
+                className="hover:text-[#141A17] transition-colors whitespace-nowrap"
+              >
+                Website Portfolio
+              </a>
+              <a
                 href="/search-ai-visibility/"
                 className="hover:text-[#141A17] transition-colors whitespace-nowrap"
               >

@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { id: 'home', label: 'Home', href: '#home' },
   { id: 'capabilities', label: 'Capabilities', href: '#capabilities' },
   { id: 'work', label: 'Work', href: '#work' },
+  { id: 'websites', label: 'Websites', href: '/websites/' },
   { id: 'impact', label: 'Impact', href: '#impact' },
   { id: 'contact', label: 'Contact', href: '#contact' },
 ];
@@ -28,10 +29,10 @@ export function TopNav({ activeSection }: TopNavProps) {
           {PROFILE.brandWordmark}
         </a>
 
-        {/* Zone 2: 5 concise single-line navigation links */}
+        {/* Zone 2: Concise single-line navigation links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-7 lg:gap-8"
+          className="hidden lg:flex items-center gap-4 xl:gap-7"
         >
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.id;
@@ -73,7 +74,7 @@ export function TopNav({ activeSection }: TopNavProps) {
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
-            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-md text-[#141A17] hover:bg-[#E4F0EA] transition-colors focus-visible:outline-2 focus-visible:outline-[#EE4D2B]"
+            className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-md text-[#141A17] hover:bg-[#E4F0EA] transition-colors focus-visible:outline-2 focus-visible:outline-[#EE4D2B]"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -82,7 +83,7 @@ export function TopNav({ activeSection }: TopNavProps) {
 
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div id="mobile-nav-drawer" className="md:hidden border-t border-[#E6E0D6] bg-[#FAF7F2] px-5 py-4">
+        <div id="mobile-nav-drawer" className="lg:hidden border-t border-[#E6E0D6] bg-[#FAF7F2] px-5 py-4">
           <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => {
               const isActive = activeSection === link.id;
