@@ -11,7 +11,7 @@ const PATHS = [
   },
   {
     title: 'Solve a business problem',
-    description: 'Get a website, software, integration or training tailored to your business by Lisumen Innovative Hub.',
+    description: 'Turn more enquiries into customers, save time on repetitive work and build the systems your business needs to grow.',
     engagement: 'Business Project / Consulting',
     icon: Building2,
   },
@@ -29,7 +29,7 @@ export function OpportunityPaths({ onSelectEngagement }: { onSelectEngagement: (
       <div className="max-w-[1240px] mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-14">
         <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-3 mb-7">
           <h2 id="collaborate-heading" className="font-display text-2xl sm:text-3xl font-extrabold text-[#112F27] tracking-[-0.025em]">Choose the outcome you need.</h2>
-          <p className="text-sm text-[#36403B]">Select the path that fits your goal.</p>
+          <p className="text-sm text-[#36403B]">For employers, business owners and product partners.</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {PATHS.map(({ title, description, engagement, icon: Icon }) => (
@@ -38,11 +38,11 @@ export function OpportunityPaths({ onSelectEngagement }: { onSelectEngagement: (
               <Icon aria-hidden="true" className="w-6 h-6 text-[#183E34]" />
               <h3 className="font-display text-lg font-extrabold text-[#141A17]">{title}</h3>
               <p className="text-sm leading-relaxed text-[#36403B] flex-1">{description}</p>
-              <span aria-hidden="true" className="inline-flex items-center gap-2 text-sm font-semibold text-[#183E34]">Share your brief <ArrowRight className="w-4 h-4" /></span>
+              <span aria-hidden="true" className="inline-flex items-center gap-2 text-sm font-semibold text-[#183E34]">{engagement === 'Full-Time / Remote Role' ? 'Discuss a role' : engagement === 'Business Project / Consulting' ? 'Discuss your project' : 'Explore a partnership'} <ArrowRight className="w-4 h-4" /></span>
             </a>
           ))}
         </div>
-        <p className="mt-5 text-sm text-[#36403B]">See <a className="font-semibold underline underline-offset-4 text-[#112F27] hover:text-[#EE4D2B] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EE4D2B]" href={safeExternalUrl(PROFILE.lisumenqRootUrl)} target="_blank" rel="noopener noreferrer">LisumenQ</a>, a live product from Lisumen Innovative Hub, or explore the selected systems below.</p>
+        <p className="mt-5 text-sm text-[#36403B]">Explore <a className="font-semibold underline underline-offset-4 text-[#112F27] hover:text-[#EE4D2B] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#EE4D2B]" href={safeExternalUrl(PROFILE.lisumenqRootUrl)} target="_blank" rel="noopener noreferrer">LisumenQ</a>, a live product from Lisumen Innovative Hub, or see how I can support your business below.</p>
       </div>
     </section>
   );

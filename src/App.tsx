@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { TopNav } from './components/TopNav';
 import { HeroSection } from './components/HeroSection';
+import { BusinessOutcomes } from './components/BusinessOutcomes';
 import { OpportunityPaths } from './components/OpportunityPaths';
 import { CapabilitiesSection } from './components/CapabilitiesSection';
 import { SearchVisibilitySection } from './components/SearchVisibilitySection';
@@ -65,6 +66,7 @@ export default function App() {
         <main id="main-content" tabIndex={-1}>
           <HeroSection />
           <OpportunityPaths onSelectEngagement={chooseEngagement} />
+          <BusinessOutcomes />
           <CapabilitiesSection onSelectEngagement={chooseEngagement} />
           <SearchVisibilitySection onSelectEngagement={chooseEngagement} />
           <WorkSection onSelectProject={setSelectedProject} />

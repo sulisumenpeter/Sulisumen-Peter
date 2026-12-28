@@ -86,6 +86,7 @@ export const PROFILE = {
   githubUrl: 'https://github.com/sulisumenpeter',
   websiteUrl: 'https://sulisumen.com.ng/',
   lisumenqRootUrl: 'https://lisumenq.sulisumen.com.ng/',
+  businessChatUrl: 'https://lisumenq.sulisumen.com.ng/chat/sulisumen',
   lisumenqUrl: 'https://lisumenq.sulisumen.com.ng/ai-sales-assistant',
   automationDriveUrl:
     'https://drive.google.com/drive/folders/1bk5Rvz3cPuF7hM4FX3sSwpz6thBF9PHj?usp=sharing',
